@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [0.29.2] - 2026-12-22
+
 * runner: Add `Runner::substitute_sql` to get the SQL of a record after variable substitution, without executing it.
 
 ## [0.29.1] - 2026-02-13
