@@ -716,6 +716,15 @@ impl<D: AsyncDB, M: MakeConnection<Conn = D>> Runner<D, M> {
         self.locals.set_var(key, value);
     }
 
+    /// Substitute the variables in the SQL of a statement or a query, in the same way as the runner
+    /// does before executing it. Returns the SQL unchanged if `control substitution` is off.
+    ///
+    /// This is useful for callers that run records one by one with [`Runner::run_async`] and need
+    /// to know the actual SQL of a record beforehand. Note that `$__NOW__` is different every time.
+    pub fn substitute_sql(&self, sql: &str) -> Result<String, AnyError> {
+        self.may_substitute(sql.to_string(), true)
+    }
+
     pub fn with_normalizer(&mut self, normalizer: Normalizer) {
         self.normalizer = normalizer;
     }
