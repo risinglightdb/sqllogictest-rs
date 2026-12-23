@@ -64,3 +64,18 @@ rusty_fork_test! {
         tester.run_file("./substitution/basic.slt").unwrap();
     }
 }
+
+#[test]
+fn test_substitute_sql() {
+    let mut tester = sqllogictest::Runner::new(|| async { Ok(FakeDB) });
+    tester.set_var(well_known::DATABASE.to_owned(), "fake_db".to_owned());
+
+    let sql = "select $__DATABASE__";
+    assert_eq!(tester.substitute_sql(sql).unwrap(), sql);
+
+    tester.run_script("control substitution on\n").unwrap();
+    assert_eq!(tester.substitute_sql(sql).unwrap(), "select fake_db");
+    assert!(tester
+        .substitute_sql("select $NONEXISTENT_VARIABLE")
+        .is_err());
+}

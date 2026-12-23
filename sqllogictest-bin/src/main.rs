@@ -302,9 +302,8 @@ pub async fn main() -> Result<()> {
     let mut all_files = Vec::new();
 
     let re = skip
-        .map(|s| Regex::new(&s))
-        .transpose()
-        .context("invalid regex")?;
+        .map(|s| Regex::new(&s).context("invalid regex"))
+        .transpose()?;
 
     for glob_pattern in glob_patterns {
         let mut files: Vec<PathBuf> = glob::glob(&glob_pattern)
